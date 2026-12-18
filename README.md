@@ -328,6 +328,25 @@ Dangerous operations include:
 
 ---
 
+## Bookkeeping (Baza-inspired)
+
+A full shop-bookkeeping module for small businesses, built into the desktop app:
+
+- **Sales, expenses, stock purchases** — one ledger, cash/MoMo/credit
+- **MTN MoMo SMS import** — paste one or many messages (English, Kinyarwanda, French); duplicate transaction IDs are ignored
+- **Customer debts** — partial payments, due dates, settle tracking, forwardable reminders
+- **Inventory** — stock on hand, prices, low-stock alerts that update on every sale
+- **Photo/OCR batch staging** — review entries before they enter the ledger
+- **Daily reports** — sales, net, top items, low stock, open debts, in three languages
+
+Open it from the sidebar (**Bookkeeping**). Data is stored locally in
+`bookkeeping.json` inside the app data folder, with atomic writes.
+
+Capabilities adapted from [Baza AI](https://github.com/nshh123/Baza-AI) (MIT with
+attribution). See [NOTICE.md](NOTICE.md).
+
+Tests: `npm run test:bookkeeping`
+
 ## License
 
 MIT © Arcange Tech Solutions

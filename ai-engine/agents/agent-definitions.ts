@@ -99,6 +99,21 @@ export const AGENT_DEFINITIONS: Record<AgentType, AgentDefinition> = {
     icon: 'Zap',
     description: 'Builds and executes automated multi-step desktop & web workflows.'
   }
+
+  bookkeeping: {
+    id: 'agent_bookkeeping',
+    name: 'Bookkeeping Agent',
+    type: 'bookkeeping',
+    systemPrompt: AGENT_SYSTEM_PROMPTS.bookkeeping,
+    modelRole: 'fast',
+    availableTools: [
+      'bookkeeping_record_sale', 'bookkeeping_record_expense', 'bookkeeping_record_debt',
+      'bookkeeping_pay_debt', 'bookkeeping_import_momo', 'bookkeeping_daily_summary',
+      'bookkeeping_list_debts', 'bookkeeping_inventory'
+    ],
+    icon: 'Wallet',
+    description: 'Records sales, expenses, debts and MoMo payments, tracks stock, and reports the day for small shops.'
+  },
 };
 
 export function getAgentDefinition(typeOrId: AgentType | string): AgentDefinition {

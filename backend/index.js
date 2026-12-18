@@ -9,6 +9,7 @@
 const { ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { initializeBookkeeping } = require('./bookkeeping');
 
 // ---- Conversation Persistence ----
 
@@ -238,6 +239,7 @@ function initializeBackend(app) {
   const conversationStore = new ConversationStore(dataDir);
   const workflowManager = new WorkflowManager(dataDir);
   const auditLogger = new AuditLogger(dataDir);
+  const bookkeeping = initializeBookkeeping({ ipcMain, dataDir });
 
   // Conversation IPC
   ipcMain.handle('conversations:getAll', () => conversationStore.getAll());
@@ -264,6 +266,7 @@ function initializeBackend(app) {
     conversationStore,
     workflowManager,
     auditLogger,
+    bookkeeping,
     dataDir,
   };
 }

@@ -14,12 +14,11 @@ import {
   Pin,
   Search,
   Sparkles,
-  ChevronRight
-} from 'lucide-react';
+  ChevronRight, Wallet } from 'lucide-react';
 import { useChatStore } from '../stores/chatStore';
 import { cn, formatRelativeTime } from '../lib/utils';
 
-export type NavView = 'chat' | 'agents' | 'automation' | 'memory' | 'knowledge' | 'coding' | 'screen' | 'browser' | 'settings';
+export type NavView = 'chat' | 'agents' | 'automation' | 'memory' | 'knowledge' | 'coding' | 'screen' | 'browser' | 'bookkeeping' | 'settings';
 
 interface SidebarProps {
   activeView: NavView;
@@ -53,6 +52,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeView, setActiveView, col
     { id: 'automation', label: 'Automation Hub', icon: Zap },
     { id: 'screen', label: 'Screen Analysis', icon: Monitor },
     { id: 'browser', label: 'Browser Agent', icon: Globe },
+    { id: 'bookkeeping', label: 'Bookkeeping', icon: Wallet },
     { id: 'memory', label: 'Context Memory', icon: Database },
     { id: 'knowledge', label: 'Knowledge Base', icon: BookOpen },
   ];

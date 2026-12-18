@@ -47,6 +47,31 @@ contextBridge.exposeInMainWorld('arcange', {
     close: () => ipcRenderer.invoke('browser:close'),
   },
 
+
+  // ---- Bookkeeping ----
+  bookkeeping: {
+    getSettings: () => ipcRenderer.invoke('bookkeeping:getSettings'),
+    updateSettings: (patch) => ipcRenderer.invoke('bookkeeping:updateSettings', patch),
+    recordTransaction: (input) => ipcRenderer.invoke('bookkeeping:recordTransaction', input),
+    listTransactions: (filters) => ipcRenderer.invoke('bookkeeping:listTransactions', filters),
+    recordDebt: (input) => ipcRenderer.invoke('bookkeeping:recordDebt', input),
+    payDebt: (input) => ipcRenderer.invoke('bookkeeping:payDebt', input),
+    listDebts: (filters) => ipcRenderer.invoke('bookkeeping:listDebts', filters),
+    dueDebts: () => ipcRenderer.invoke('bookkeeping:dueDebts'),
+    upsertInventoryItem: (input) => ipcRenderer.invoke('bookkeeping:upsertInventoryItem', input),
+    listInventory: () => ipcRenderer.invoke('bookkeeping:listInventory'),
+    lowStock: () => ipcRenderer.invoke('bookkeeping:lowStock'),
+    stageBatch: (entries, kind) => ipcRenderer.invoke('bookkeeping:stageBatch', entries, kind),
+    listStaged: () => ipcRenderer.invoke('bookkeeping:listStaged'),
+    confirmBatch: (id) => ipcRenderer.invoke('bookkeeping:confirmBatch', id),
+    discardBatch: (id) => ipcRenderer.invoke('bookkeeping:discardBatch', id),
+    parseMoMo: (text) => ipcRenderer.invoke('bookkeeping:parseMoMo', text),
+    importMoMo: (text) => ipcRenderer.invoke('bookkeeping:importMoMo', text),
+    dailySummary: (dateIso) => ipcRenderer.invoke('bookkeeping:dailySummary', dateIso),
+    dailyReport: (dateIso, lang) => ipcRenderer.invoke('bookkeeping:dailyReport', dateIso, lang),
+    debtReminder: (debtId, lang) => ipcRenderer.invoke('bookkeeping:debtReminder', debtId, lang),
+  },
+
   // ---- Settings Store ----
   store: {
     get: (key) => ipcRenderer.invoke('store:get', key),

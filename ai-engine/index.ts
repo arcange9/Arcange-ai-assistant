@@ -21,6 +21,9 @@ export * from './memory/persist.js';
 export * from './agents/agent-definitions.js';
 export * from './agents/agent-router.js';
 
+// Bookkeeping Tools
+export * from './bookkeeping-tools.js';
+
 // Model Manager
 export * from './model-manager.js';
 

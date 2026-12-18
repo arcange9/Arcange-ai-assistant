@@ -97,7 +97,7 @@ export interface TaskPlan {
   updatedTime: number;
 }
 
-export type AgentType = 'general' | 'coding' | 'desktop' | 'browser' | 'research' | 'file' | 'automation';
+export type AgentType = 'general' | 'coding' | 'desktop' | 'browser' | 'research' | 'file' | 'automation' | 'bookkeeping';
 
 export type ModelRole = 'fast' | 'smart' | 'coding' | 'vision';
 

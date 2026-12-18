@@ -26,6 +26,7 @@ declare global {
         navigate: (url: string) => Promise<{ title: string; content: string }>;
         captureView: () => Promise<string>;
       };
+      bookkeeping?: Record<string, (...args: any[]) => Promise<any>>;
     };
   }
 }

@@ -10,6 +10,7 @@ import { CodingPanel } from './components/CodingPanel';
 import { AutomationPanel } from './components/AutomationPanel';
 import { ScreenAnalysisPanel } from './components/ScreenAnalysisPanel';
 import { BrowserAgentPanel } from './components/BrowserAgentPanel';
+import { BookkeepingPanel } from './components/BookkeepingPanel';
 import { ActivityMonitor } from './components/ActivityMonitor';
 import { PermissionDialog } from './components/PermissionDialog';
 import { CommandPalette } from './components/CommandPalette';
@@ -128,6 +129,8 @@ const App: React.FC = () => {
         return <ScreenAnalysisPanel />;
       case 'browser':
         return <BrowserAgentPanel />;
+      case 'bookkeeping':
+        return <BookkeepingPanel />;
       default:
         return <ChatPanel />;
     }
